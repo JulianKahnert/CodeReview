@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "CodeReview"
+  },
+  "theme": {
+    "border-radius": "6px",
+    "color": {
+      "documentation-intro-accent": "#0969DA",
+      "documentation-intro-eyebrow": "#FFFFFF",
+      "documentation-intro-figure": "#FFFFFF",
+      "documentation-intro-fill": "#0D1117",
+      "documentation-intro-title": "#FFFFFF",
+      "link": "#0969DA",
+      "standard-blue": "#0969DA"
+    }
+  },
+  "features": {
+    "docs": {
+      "quickNavigation": {
+        "enable": true
+      }
+    }
+  }
+}

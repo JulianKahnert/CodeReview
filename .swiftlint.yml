@@ -1,0 +1,121 @@
+excluded: # paths to ignore during linting. Takes precedence over `included`.
+  - .build
+  - CodeReviewKit/.build
+  - App/.build
+  - "**/.build"
+  - App/CodeReview.xcodeproj
+  # Fixture content for the chooser's example repository: believable Swift, but never built
+  # or linted as part of this app (issue #175).
+  - CodeReviewKit/Sources/ReviewAdapterLocal/Resources/ExampleRepository
+  # Background agents get a git worktree here — a whole second copy of this repo. Without this
+  # a root run lints it too and buries the real findings under tens of thousands of duplicates.
+  - .claude
+
+disabled_rules: # rule identifiers to exclude from running
+  - line_length
+  - function_body_length
+  - file_length
+  - cyclomatic_complexity
+  - large_tuple
+  - type_body_length
+  - trailing_comma
+
+opt_in_rules:
+  - async_without_await
+  - closure_end_indentation
+  - closure_spacing
+  - convenience_type
+  - direct_return
+  - empty_count
+  - empty_string
+  - explicit_init
+  - fallthrough
+  - fatal_error_message
+  - final_test_case
+  - first_where
+  - force_unwrapping
+  - identical_operands
+  - joined_default_parameter
+  - literal_expression_end_indentation
+  - lower_acl_than_parent
+  - modifier_order
+  - multiline_arguments
+  - multiline_parameters
+  - operator_usage_whitespace
+  - optional_enum_case_matching
+  - overridden_super_call
+  - prefer_condition_list
+  - prefer_key_path
+  - prefer_zero_over_explicit_init
+  - private_action
+  - private_swiftui_state
+  - redundant_nil_coalescing
+  - redundant_self
+  - redundant_type_annotation
+  - return_value_from_void_function
+  - self_binding
+  - shorthand_optional_binding
+  - sorted_first_last
+  - sorted_imports
+  - test_case_accessibility
+  - toggle_bool
+  - unavailable_function
+  - unneeded_parentheses_in_closure_argument
+  - untyped_error_in_catch
+  - vertical_whitespace_between_cases
+  - vertical_whitespace_closing_braces
+  - yoda_condition
+
+analyzer_rules:
+  - capture_variable
+  - typesafe_array_init
+  - unused_declaration
+  - unused_import
+
+custom_rules:
+  resolved_pane_content:
+    name: "Views render resolved content"
+    included: ".*/Features/Review/(ReviewView|Components/.+)\\.swift"
+    # The lookahead is what deliberately spares `store.selectedFileID` and `store.contextSteps`:
+    # a row id a pane scrolls to, and content the state already resolved, are both allowed.
+    regex: '\bstore\.(files|rows|selectedFile|selectedHunks|highlightedHunkID|highlightedLocation|atomOrder|viewedHunkIDs|collapsedHunkIDs|collapsedAtoms|viewedFileIDs|viewedFileCount|isSelectedFileCollapsed|focus|context|loadFailure|hasLoaded|editSession|lineSession|rejectedBuffer|editFailure|markFailure|copiedPath|pendingUndo|inFlightEdit|canUndoLastEdit)(?![A-Za-z0-9_])'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+      - string
+    message: "A pane renders what the state resolved for it — add a field to FileContent/HunkContent instead of deriving it in the view."
+    severity: error
+  negated_expectation:
+    name: "Expectations compare, they do not negate"
+    included: ".*/Tests/.+\\.swift"
+    regex: '#(expect|require)\(!'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+      - string
+    message: "A negated Bool defeats macro expansion — write `== false` so the failure prints the value."
+    severity: warning
+
+nesting:
+  type_level:
+    warning: 3
+    error: 5
+
+function_parameter_count: 10
+
+identifier_name:
+  allowed_symbols: "_"
+  excluded: # excluded via string array
+    - t
+    - x
+    - y
+    - z
+    - id
+    - at
+    - of
+    - to
+    - up
+
+type_name:
+  excluded:
+    - ID

@@ -1,0 +1,4 @@
+# Snapshot references are binary and are replaced wholesale on every re-record, so
+# git cannot delta them: each recording adds its full size to the history forever.
+# Scoped to snapshot directories rather than all PNGs so app assets stay in git.
+**/__Snapshots__/**/*.png filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,5 @@
+# SwiftLint only looks for a config in the directory it is run from, and the shell's directory
+# persists across commands — so `swiftlint` typed after a `cd CodeReviewKit` used to run with no
+# config at all and report ~100 violations from rules the root disables. This makes that run mean
+# the same thing as the root one instead of quietly meaning something else.
+parent_config: ../.swiftlint.yml

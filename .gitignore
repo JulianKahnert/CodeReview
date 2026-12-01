@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Xcode / SwiftPM
+.build/
+.swiftpm/
+xcuserdata/
+DerivedData/
+.claude
+
+# App Store screenshots are captured locally and kept in the knowledge base, not here.
+assets/screenshots/

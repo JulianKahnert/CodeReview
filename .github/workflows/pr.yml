@@ -1,0 +1,109 @@
+on:
+  # The only trigger: switching a pull request to ready for review. Not `synchronize` —
+  # every push would spin up a macOS job. A draft is worked on with local runs; see
+  # CLAUDE.md for the suites CI does not cover.
+  pull_request:
+    types: [ready_for_review]
+
+name: Run PR Checks
+
+# Read-only token, and no secrets anywhere in this workflow: a pull request from a fork runs
+# it too.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  SwiftLint:
+    # `ready_for_review` is the only type above, but the guard is independent of that
+    # list — a draft never runs this, whatever is added to it later.
+    if: '!github.event.pull_request.draft'
+    # Ubuntu instead of macOS: linting needs no Apple toolchain, and the official Linux
+    # image below already ships the pinned SwiftLint binary.
+    runs-on: ubuntu-latest
+    # Pinned, so CI and a local run of the same image report the same violations:
+    # `docker run --rm -v "$PWD":/work -w /work ghcr.io/realm/swiftlint:0.65.1 --strict`
+    # (the image's entrypoint is already `swiftlint`). The image has neither git nor
+    # curl; checkout falls back to the REST API to download the ref when git isn't on
+    # PATH, which is all this job needs since it lints the whole tree, not a diff.
+    container: ghcr.io/realm/swiftlint:0.65.1
+    steps:
+      - uses: actions/checkout@v7
+
+      # From the repo root, so .swiftlint.yml applies and .build checkouts stay excluded.
+      # A container job's `run:` steps exec into the running container with `sh`, so the
+      # image's `swiftlint` entrypoint plays no part here.
+      - name: Lint
+        run: swiftlint --strict
+
+  BuildAndTest:
+    # Same guard as SwiftLint's — see its comment.
+    if: '!github.event.pull_request.draft'
+    # GitHub-hosted. The Xcode must be 27, the toolchain this repository is developed
+    # and verified on. Under Xcode 26.6 SwiftPM ran all 1386 tests in one
+    # process rather than one per test target, and twelve `LaunchFeatureTests` cases
+    # failed on grant state no per-target run can reach — reproducible on no machine here.
+    runs-on: macos-26
+    steps:
+      # The newest Xcode the image carries; the step fails the job if it is older than 27.
+      - name: Select Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          test "$(xcodebuild -version | sed -n 's/^Xcode \([0-9]*\).*/\1/p')" -ge 27
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # The snapshot references live in LFS. Without this the checkout leaves
+          # pointer text files behind and every snapshot case fails on unreadable
+          # image data — a failure that looks nothing like its cause.
+          lfs: true
+          # libgit2 is a submodule and SwiftPM initialises nobody's submodules, so
+          # without this the build stops at "Source files for target CGit2 should be
+          # located under …" — equally unlike its cause.
+          submodules: recursive
+
+      - name: Approve macros
+        run: cd App/ci_scripts && bash ci_post_clone.sh
+
+      # Snapshot references and every suite that opens a real NSWindow no longer run in CI — a
+      # reviewer runs them locally before switching a PR to ready (see the repo's
+      # CLAUDE.md, "Build & test"). Such a suite names its type `<Name>UITests`, snapshot
+      # suites `<Name>SnapshotUITests`, which the anchored regex below picks up on its own —
+      # no edit here when a new one is added. The pattern requires a suite name (after the
+      # module's leading dot) directly followed by "/", so it does not also match the
+      # `ReviewUITests` module name itself, which contains "UITests" too.
+      - name: Test CodeReviewKit
+        run: |
+          swift test --quiet \
+            --skip '\.[A-Za-z0-9]+UITests/'
+        working-directory: CodeReviewKit
+        env:
+          # Without this the library writes failures into the per-process temporary
+          # directory under /var/folders, where the upload step cannot find them.
+          SNAPSHOT_ARTIFACTS: /tmp/snapshot-failures
+
+      - name: Upload snapshot failures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-failures
+          path: /tmp/snapshot-failures/**/*.png
+          if-no-files-found: ignore
+
+      # Xcode Cloud rejects a stale Package.resolved instead of re-resolving; this build must too.
+      - name: Build the app shell
+        run: |
+          xcodebuild build -disableAutomaticPackageResolution \
+            -project CodeReview.xcodeproj \
+            -scheme CodeReview \
+            -destination 'platform=macOS,arch=arm64' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO
+        working-directory: App
