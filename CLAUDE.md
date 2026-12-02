@@ -43,7 +43,7 @@ App/                      thin shell: @main App, Info.plist, entitlements, asset
 
 ## Where things are
 
-- [CODING_STANDARDS.md](CODING_STANDARDS.md): the rules a diff is checked against, the shared ones linked from it and this repo's own (import boundaries, the `ReviewAdapter` seam, both modes, keymap, manual, comments, definition of done, branching). Read it before writing code.
+- [CODING_STANDARDS.md](CODING_STANDARDS.md): the rules a diff is checked against, this repo's own (import boundaries, the `ReviewAdapter` seam, both modes, keymap, manual, comments, definition of done, branching). Read it before writing code.
 - More on how the features work: the maintainer's private project notes, under `references/`. Without them (a cloud session, CI, a fork), go on without it.
 
 ## Building the manual

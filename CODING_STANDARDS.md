@@ -2,19 +2,7 @@
 
 What code in this repo has to look like. Read it before writing code; a reviewer checks a diff against it.
 
-## Shared standards
-
-Shared standards are generated from a source kept outside this repo into `docs/coding-standards/` and never edited in the repo: [docs/coding-standards/readme.md](docs/coding-standards/readme.md).
-
-<!-- BEGIN shared file list: written by sync-coding-standards.py -->
-- [`docs/coding-standards/general.md`](docs/coding-standards/general.md)
-- [`docs/coding-standards/logging.md`](docs/coding-standards/logging.md)
-- [`docs/coding-standards/macos-design.md`](docs/coding-standards/macos-design.md)
-- [`docs/coding-standards/readme.md`](docs/coding-standards/readme.md)
-- [`docs/coding-standards/swift-deprecations.md`](docs/coding-standards/swift-deprecations.md)
-- [`docs/coding-standards/swift-testing.md`](docs/coding-standards/swift-testing.md)
-- [`docs/coding-standards/swift.md`](docs/coding-standards/swift.md)
-<!-- END shared file list -->
+Shared coding standards are maintained in the maintainer's knowledge base and are not part of this repository.
 
 ## This repo
 
