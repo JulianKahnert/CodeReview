@@ -221,16 +221,16 @@ logic lives in the Swift package `CodeReviewKit/`.
 
 What the app does lives in the
 [manual](CodeReviewKit/Sources/ReviewUI/ReviewUI.docc), page by page. Why it is built this
-way, and what each answer replaced, is in the ADRs, which live in the maintainer's notes rather than
-in this repository. Build the manual with
+way, and what each answer replaced, is in the ADRs, which are kept outside
+this repository. Build the manual with
 `swift package --build-system native generate-documentation --target ReviewUI` from
 `CodeReviewKit/`, or read it live at <http://localhost:8080/documentation/reviewui> with
 `swift package --disable-sandbox --build-system native preview-documentation --target ReviewUI`.
 
 ## License
 
-CodeReview is a non-commercial, open-source hobby project, released under the
-[MIT License](LICENSE). It carries no advertising and collects no data.
+CodeReview is an open-source hobby project, pursued outside any business activity and released
+under the [MIT License](LICENSE). The Mac App Store version costs €9.99; the source is free to build yourself. It carries no advertising and collects no data.
 
 This repository takes no issues and no pull requests. Questions and bug reports go to
 support@kahnert.me; as a hobby project there is no promise of an answer or a fix. Fork it if you want
