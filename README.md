@@ -230,7 +230,7 @@ this repository. Build the manual with
 ## License
 
 CodeReview is an open-source hobby project, pursued outside any business activity and released
-under the [MIT License](LICENSE). The Mac App Store version costs €9.99; the source is free to build yourself. It carries no advertising and collects no data.
+under the [MIT License](LICENSE). The Mac App Store version is free, and so is the source. It carries no advertising and collects no data.
 
 This repository takes no issues and no pull requests. Questions and bug reports go to
 support@kahnert.me; as a hobby project there is no promise of an answer or a fix. Fork it if you want
