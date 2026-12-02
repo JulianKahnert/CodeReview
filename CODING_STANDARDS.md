@@ -4,7 +4,7 @@ What code in this repo has to look like. Read it before writing code; a reviewer
 
 ## Shared standards
 
-Shared standards are generated from the maintainer's private notes into `docs/coding-standards/` and never edited in the repo: [docs/coding-standards/readme.md](docs/coding-standards/readme.md).
+Shared standards are generated from a source kept outside this repo into `docs/coding-standards/` and never edited in the repo: [docs/coding-standards/readme.md](docs/coding-standards/readme.md).
 
 <!-- BEGIN shared file list: written by sync-coding-standards.py -->
 - [`docs/coding-standards/general.md`](docs/coding-standards/general.md)
@@ -117,16 +117,15 @@ fires ahead of the responder chain and takes the key away from the review.
 The catalogue at `Sources/ReviewUI/ReviewUI.docc` is the **manual**, written for somebody using
 the app, in four kinds: `Start/` walks a first review, `Tasks/` is one page per thing you do,
 `Reference/` is what you look up, `Understanding/` is why the app behaves as it does — plus
-`FAQ.md`. The **ADRs**, which live in the maintainer's private notes, are written for somebody changing it: one page per structural
-question, indexed in a hub page there.
+`FAQ.md`. The **ADRs**, which are kept outside this repo, are written for somebody changing it: one page per structural
+question.
 
 The manual **MUST** be updated in the same change that adds, changes or removes a feature. A feature
 is not done until the manual describes what it now does. A page says what the reader can do and
 what happens — the key, the menu item, the result — never how the interface performs it underneath.
 A known limitation is an issue to file, not a manual paragraph.
 
-A decision earns a **new ADR** in the private notes, added to the hub's index in the change that makes
-it, only when it clears all four gates ADR-001 states in full: hard
+A decision earns a **new ADR**, kept outside this repo, only when it clears all four gates ADR-001 states in full: hard
 to reverse, surprising without context, a real trade-off, and binding on code the change does not
 touch. Most changes clear none of them. Nothing earns an ADR for how something looks, for wording,
 for one view's or file's internals, for an SDK-bug workaround, or for a known limitation — those
@@ -157,7 +156,7 @@ commits — never scope/level/selection (the glossary is `Understanding/TheThree
 - **Two lines is the maximum.** More than two needs a reason you could defend out loud —
   a trap that has already cost someone a day, an invariant no signature can express. Those
   are rare; if it happens twice in one file, the file is the problem. **Reasoning that needs
-  a paragraph is not a comment**: it goes in an ADR in the private notes and the
+  a paragraph is not a comment**: it goes in an ADR and the
   comment shrinks to a pointer — `(ADR-003)`.
 - Comment only what the code cannot show: an invariant, a trap, a non-obvious *why*. Never
   restate what the next line does, never justify why a change is correct (that is the pull

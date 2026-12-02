@@ -3,7 +3,7 @@
 A keyboard-driven macOS diff review surface. The **manual** is the DocC catalogue at
 [`CodeReviewKit/Sources/ReviewUI/ReviewUI.docc`](CodeReviewKit/Sources/ReviewUI/ReviewUI.docc); it
 describes what the app does today for the person using it. The **ADRs** say why it is built this
-way, for the person changing it; they live in the maintainer's private notes, not in this repo, written
+way, for the person changing it; they are kept outside this repo, written
 in German. Read the ADR that covers what you are about to touch before you touch it. This file is
 only the how, not the what.
 
@@ -162,7 +162,7 @@ xcodebuild test -project App/CodeReview.xcodeproj -scheme ScreenshotUITests \
 ```
 
 writes `assets/screenshots/en-US/mac/<case>.png` at 2880×1800, opaque. That folder is ignored:
-the set lives in the knowledge base (`Resources/CodeReview/appstore-screenshots`). Each shot is a
+the set is kept outside the repo. Each shot is a
 `ScreenshotCase` (`ReviewUI/PreviewSupport`, DEBUG only), which names a `PreviewCase`; the app
 launched with `-screenshotCase <name>` opens that review on `.demo`, in light appearance, in a
 window pinned above every other one. A new shot is a case plus one `testCapture…` that waits for
@@ -183,11 +183,11 @@ Connect, not in this repo — read and write it with `asc metadata pull` / `asc 
 
 ### Issue tracker
 
-No GitHub issues (they are disabled). Specs and tickets live in the maintainer's private notes; an agent without access asks the maintainer. See `docs/agents/issue-tracker.md`.
+No GitHub issues (they are disabled). Specs and tickets are kept outside the repo; an agent without access asks the maintainer. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
-Single-context: a `GLOSSARY.md` at the repo root, created when first needed, and the ADRs in the maintainer's private notes instead of a `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: a `GLOSSARY.md` at the repo root, created when first needed, and the ADRs kept outside the repo instead of a `docs/adr/`. See `docs/agents/domain.md`.
 
 ## PR evidence
 Visual changes: push first, then run `scripts/snapshot-evidence.sh` and paste its output
