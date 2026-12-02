@@ -51,7 +51,7 @@ public struct AppView: View {
         .task { await store.send(.task).finish() }
         // Per window and only while key, never a process-wide activation listener: a global one
         // kept firing in closed windows' scenes, which silently claimed the clipboard look for a
-        // card nobody could see (issue #101). Key status is also what puts the card where the
+        // card nobody could see. Key status is also what puts the card where the
         // reviewer is looking, and a window that just appeared key — ⌘N included — counts.
         .background(WindowReader(window: $window))
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { note in

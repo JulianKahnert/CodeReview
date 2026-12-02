@@ -29,7 +29,7 @@ extension DiffFeature.State {
     }
 
     // swiftlint:disable:next todo
-    // TODO: #126's terminal host drew a session as an inline row instead; it needs its own
+    // TODO: the earlier terminal host drew a session as an inline row instead; it needs its own
     // resolution when it lands, not a `Kind` case on every part.
 
     /// Every part of the selected file, in the order the pane draws them: a whole hunk, or one

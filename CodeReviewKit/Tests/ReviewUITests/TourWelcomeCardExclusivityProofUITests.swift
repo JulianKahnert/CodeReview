@@ -6,7 +6,7 @@ import Testing
 
 @testable import ReviewUI
 
-/// Two layers mounting together (issue #155's review round): the toolbar's `PullRequestBadge` and
+/// Two layers mounting together: the toolbar's `PullRequestBadge` and
 /// Help ▸ Keyboard Shortcuts each reach `infoToggled`/`helpToggled` directly as a pointer path,
 /// never through `dispatch(for:)`'s guard — so only a guard inside those two actions themselves
 /// keeps the welcome card exclusive, and only hosting the real `ReviewView` proves the production

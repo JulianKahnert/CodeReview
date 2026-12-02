@@ -40,7 +40,7 @@ extension ReviewFeature.State {
     /// carries no colour to miss, so it asks for nothing.
     public var languageRequest: LanguageRequestContent? {
         // Never over another layer: two surfaces claiming the screen at once is what ended the
-        // process in #157, and the offer is the one here that can wait.
+        // process earlier, and the offer is the one here that can wait.
         guard focus != .insert, submit == nil, !isHelpVisible, !isInfoVisible, welcomeTourStep == nil,
               tourStep == nil,
               let file = diff.selectedFile, !file.hunks.isEmpty,

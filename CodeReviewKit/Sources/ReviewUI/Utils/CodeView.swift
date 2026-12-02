@@ -57,7 +57,7 @@ public struct CodeView: View {
 
     /// SwiftUI lays a `Text` out at any size and draws one right up to `drawBudget` square
     /// points — past that it draws nothing at all, which a deleted file long enough to reach it
-    /// showed as tints and line numbers with no code between them (issue #151). A body over the
+    /// showed as tints and line numbers with no code between them. A body over the
     /// budget is drawn in as many stacked texts as it takes to bring each one under it.
     ///
     /// The cost is the selection: a drag crosses a piece boundary no more than it crosses a hunk

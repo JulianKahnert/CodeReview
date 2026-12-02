@@ -172,7 +172,7 @@ struct ReviewKeysTests {
         #expect(state.handles(KeyInput(.j, .control), repeated: true))
     }
 
-    // MARK: - The filter (issue #109)
+    // MARK: - The filter
 
     @Test(
         "f is live in all three modes and inert under every layer",
@@ -230,7 +230,7 @@ struct ReviewKeysTests {
         #expect(store.state.fileTree.fileOrder == ["b.txt"])
     }
 
-    // MARK: - The search layer (issue #183)
+    // MARK: - The search layer
 
     @Test("/ opens the field, and Esc clears it and closes it again", .tags(.fileSearch))
     func theSearchOpensAndEscClosesIt() async {
@@ -336,7 +336,7 @@ struct ReviewKeysTests {
         await store.press(.slash)
     }
 
-    // MARK: - Leaving the review (issue #120)
+    // MARK: - Leaving the review
 
     @Test("Esc at the outermost ring delegates leaving the review", .tags(.leaveReview))
     func escapeFromFileListLeavesTheReview() async {
@@ -497,7 +497,7 @@ struct ReviewKeysTests {
         #expect(state.handles(KeyInput(.return, [.command])) == true)
     }
 
-    // MARK: - The pull request's card (issue #80)
+    // MARK: - The pull request's card
 
     @Test(
         "The card takes the three keys it answers to and silences the rest",

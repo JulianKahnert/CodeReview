@@ -5,7 +5,7 @@ import SwiftUI
 /// comment hangs on the line. Row `i` belongs to line `i`.
 ///
 /// Every row's text is laid out once here rather than on demand: the canvas asks for all of them
-/// on every frame, and a width derived per row rescanned the whole hunk per row (#171).
+/// on every frame, and a width derived per row rescanned the whole hunk per row.
 struct CodeGutter: Equatable, Sendable {
     struct Row: Equatable, Sendable {
         var oldNumber: Int?

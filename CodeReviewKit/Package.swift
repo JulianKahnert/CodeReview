@@ -26,7 +26,7 @@ let package = Package(
         // Transitive through TCA already (whose pin this mirrors), but `ReviewAdapterLocal`
         // imports `@Shared` directly: the grant store itself (`GrantStore`) and the DerivedData
         // grant it reads in `show` are both `@Shared`-backed there, below `ReviewUI` and its own
-        // use of the same package (#118).
+        // use of the same package.
         .package(url: "https://github.com/pointfreeco/swift-sharing", exact: "2.10.1"),
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
         // The protocol `ReviewMCP` speaks to Claude Code; the SDK ships no listener of its own.
@@ -69,7 +69,7 @@ let package = Package(
             name: "SourceLexing",
             swiftSettings: .standard
         ),
-        // Domain and port, carved out of `CodeReviewKit` (#118): every future adapter and UI
+        // Domain and port, carved out of `CodeReviewKit`: every future adapter and UI
         // target builds on this one, so it stays free of anything but swift-dependencies.
         .target(
             name: "Models",

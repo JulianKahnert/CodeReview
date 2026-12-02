@@ -14,7 +14,7 @@ public struct ReviewView: View {
     @FocusState private var hasKeyboard: Bool
     /// The search field's own focus, separate from `hasKeyboard`: it belongs to the field alone,
     /// `takeKeyboard()` never writes it, and it is only ever set from `store.fileTree.isSearching`
-    /// — two writers of first responder is the #157 shape (*Find a file by name*).
+    /// — two writers of first responder is the crash shape *Find a file by name* once had.
     @FocusState private var isSearchFieldFocused: Bool
     /// Whether this window is the one the keyboard is talking to. Read because the claim above is
     /// worth nothing in a window that is not key, and a window becomes key long after it appeared.
@@ -36,10 +36,10 @@ public struct ReviewView: View {
     /// The AppKit window behind this view, reported by `WindowReader` — what `isSelectionHolding`
     /// reads first responder from, since `@FocusState` only tracks SwiftUI's own focus.
     @State private var window: NSWindow?
-    /// Keeps `window`'s first-responder KVO alive; nothing reads it back (issue #191).
+    /// Keeps `window`'s first-responder KVO alive; nothing reads it back.
     @State private var firstResponderObservation: NSKeyValueObservation?
     /// Ticks on every AppKit first-responder change, since `hasKeyboard` alone cannot see one
-    /// while it is already `false` — a held selection's own view leaving (issue #191).
+    /// while it is already `false` — a held selection's own view leaving.
     @State private var firstResponderTick = 0
 
     private static let sidebarWidthRange: ClosedRange<CGFloat> = 160...480
@@ -172,7 +172,7 @@ public struct ReviewView: View {
             takeKeyboard()
         }
         // The fourth moment: a held selection's view leaving the window while `hasKeyboard` stays
-        // `false` (#191) — narrowed to that transition so a new `NSText` holder keeps its claim.
+        // `false` — narrowed to that transition so a new `NSText` holder keeps its claim.
         .onChange(of: window) { _, newWindow in
             firstResponderObservation = newWindow?.observe(\.firstResponder, options: [.old, .new]) { _, change in
                 let wasHolding = Self.isSelectionHolding(change.oldValue.flatMap(\.self))
@@ -203,7 +203,7 @@ public struct ReviewView: View {
     /// — the insert session, or the comment composer (ADR-010) — or a card of the app is up
     /// over it. Presenting the popover costs a focus round trip of its own, which this
     /// *must* answer: the guard names the draft, not the layer. A read-only selection keeps first
-    /// responder too, so the menu's Copy can still reach it (issue #191).
+    /// responder too, so the menu's Copy can still reach it.
     ///
     /// A plain write, and deliberately so: clearing the flag first to force a re-focus was tried
     /// and made things worse. What answers a loss is the third caller above, which
@@ -306,7 +306,7 @@ public struct ReviewView: View {
     /// Guarded against a no-op write: `.searchable` resets its own text to `""` while it is torn
     /// down, which fires once more after the review itself has closed and its parent state is
     /// `nil` — sending the resulting action would be TCA's "ifLet received a child action when
-    /// child state was nil" (issue #183).
+    /// child state was nil".
     private var searchQuery: Binding<String> {
         Binding(
             get: { store.fileTree.searchQuery },

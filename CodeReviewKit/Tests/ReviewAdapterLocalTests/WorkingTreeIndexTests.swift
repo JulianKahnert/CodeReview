@@ -10,7 +10,7 @@ import TestSupport
 /// reports is to write into a repository and read it back.
 ///
 /// Every assertion is made with the real `git` binary reading the index afterwards — so the write
-/// is held against git's own answer rather than against libgit2's opinion of it (issue #48). That
+/// is held against git's own answer rather than against libgit2's opinion of it. That
 /// is the whole of the oracle now that the shell-out is gone: `git` builds the fixture and `git`
 /// reads the result, and only the write between them is the app's (ADR-007).
 ///
@@ -657,7 +657,7 @@ struct WorkingTreeIndexTests {
         }
     }
 
-    // MARK: - A line of a brand-new or a deleted file (issue #61)
+    // MARK: - A line of a brand-new or a deleted file
 
     @Test("Staging one line of a brand-new file takes that line alone", .tags(.lineStaging))
     func stagingOneLineOfABrandNewFileTakesItAlone() async throws {
@@ -904,7 +904,7 @@ struct WorkingTreeIndexTests {
             let file = try await MarkSeam.marked("run.sh", in: repository)
             let hunk = try #require(file.hunks.first)
 
-            // This regular file now reaches `markRegion` rather than `markWholeFile` (issue #61),
+            // This regular file now reaches `markRegion` rather than `markWholeFile`,
             // so the whole-hunk mark has to still produce exactly what `git add` would.
             try await MarkSeam.setViewed(.hunk(file, hunk), true, repository.root)
 
@@ -1166,7 +1166,7 @@ struct WorkingTreeIndexTests {
             let hunk = try #require(asset.hunks.first)
 
             // Staging the working file's bytes where the pointer belongs would put the payload in
-            // git at the next commit — corruption, not degradation (issue #48). Both sizes of mark
+            // git at the next commit — corruption, not degradation. Both sizes of mark
             // refuse, and both directions: a checkbox that moved one way would claim the path is
             // markable when it is not (ADR-009).
             let expected = ReviewError.markRefused(

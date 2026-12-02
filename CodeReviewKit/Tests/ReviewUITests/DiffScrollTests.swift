@@ -106,7 +106,7 @@ struct DiffScrollTests {
         scroll.show(banner(1), in: layout, openingAnotherFile: true)
 
         // A point, not a `y`: both axes in the one write, because two writes to the same position
-        // in an update overwrite each other (issue #147).
+        // in an update overwrite each other.
         #expect(scroll.position.point == CGPoint(x: 0, y: Self.banner + Self.body))
     }
 
@@ -190,7 +190,7 @@ struct DiffScrollTests {
         scroll.show(line(3, 2), in: layout)
 
         // The last line's bottom edge is the content's, and the 60 pt under it is scrollable —
-        // one extent, so a half page and a reveal cannot stop in different places (issue #147).
+        // one extent, so a half page and a reveal cannot stop in different places.
         #expect(scroll.held?.aimedAt == layout.contentHeight + 60 - Self.page)
     }
 

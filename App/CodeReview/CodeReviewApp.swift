@@ -44,14 +44,14 @@ struct CodeReviewApp: App {
             CommandGroup(replacing: .undoRedo) {
                 UndoRedoCommands()
             }
-            // Lands in the View menu, above Enter Full Screen (issue #56).
+            // Lands in the View menu, above Enter Full Screen.
             CommandGroup(after: .sidebar) {
                 RefreshCommand()
             }
             CommandGroup(replacing: .help) {
                 KeyboardShortcutsCommand()
             }
-            // App menu, where Fork and Tower keep their own launcher items (issue #89). Under
+            // App menu, where Fork and Tower keep their own launcher items. Under
             // About rather than `.appSettings`, which seats it *above* Settings… in that group.
             CommandGroup(after: .appInfo) {
                 CopyTerminalCommand()
@@ -96,7 +96,7 @@ extension CodeReviewApp {
         }
 
         /// Whether this window offers itself to a folder handed over from outside: a window holding a
-        /// review is never taken over, so SwiftUI opens a new one for it instead (issue #131).
+        /// review is never taken over, so SwiftUI opens a new one for it instead.
         private var externalOpens: Set<String> { store.review == nil ? ["*"] : [] }
 
         var body: some View {
@@ -111,7 +111,7 @@ extension CodeReviewApp {
                 // to the window, not to whichever control inside it happens to hold focus.
                 .focusedSceneValue(\.appStore, store)
                 // `--pr` is one event and this view is built once per window, so only the first
-                // window claims it (issue #89).
+                // window claims it.
                 .task {
                     #if DEBUG
                     if let screenshot = ScreenshotCase.requested {
@@ -148,7 +148,7 @@ extension CodeReviewApp {
                     }
                 }
                 // The confirmed ask and the card that explains it are two fields, so this can only
-                // ever see the confirmed one (issue #48 §4).
+                // ever see the confirmed one.
                 .onChange(of: store.launch.rootPanel) { _, prompt in
                     guard let prompt else { return }
                     // After the update that asked for it rather than inside it: `runModal` starts
@@ -256,7 +256,7 @@ extension CodeReviewApp {
         private static var isClaimed = false
 
         /// `--pr` claimed once: past the first window, and on the first window too when `--pr` was
-        /// never passed, this does nothing (issue #89).
+        /// never passed, this does nothing.
         static func claim(into store: StoreOf<AppFeature>) {
             guard !isClaimed else { return }
             isClaimed = true
@@ -311,7 +311,7 @@ extension CodeReviewApp {
     /// Asks the surface in front of the reviewer for its state again: the host for a pull
     /// request, the tree for a working tree, and the chooser's rows and *Your Turn* on
     /// the chooser — one item because a Refresh dead on two of three screens is worse than a
-    /// bare verb (issue #56).
+    /// bare verb.
     private struct RefreshCommand: View {
         @FocusedValue(\.appStore) private var store
 

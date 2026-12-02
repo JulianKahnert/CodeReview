@@ -10,7 +10,7 @@ import Testing
 
 /// The two things no `TestStore` can see: that the chooser takes the keyboard when it replaces a
 /// review, and that `hjkl` reach the reducer ahead of `List`'s own type-select — measured in the
-/// plan's spike (issue #172).
+/// plan's spike.
 ///
 /// Serialized for `ReviewKeyboardUITests`' reason: only one window per process can be key.
 @Suite("Chooser keyboard", .serialized, .dependencies { $0.mcpBridge = .previewValue })

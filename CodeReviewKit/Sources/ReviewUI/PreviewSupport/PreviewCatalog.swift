@@ -52,7 +52,7 @@ public enum PreviewCatalog {
                 PreviewCase(.splitChanges, focus: .diff, marks: .splitSeam),
                 // The residue row: an in-progress hunk the residue past it poisons, and past
                 // it the row no display hunk reaches on its own, with a word in place of a
-                // checkbox that would claim `Space` does something (issue #86).
+                // checkbox that would claim `Space` does something.
                 PreviewCase(.residueChange, focus: .diff),
                 // The line layer over the same seam — descend after the load, the staged run's
                 // lines dimmed, the cursor on the first change (*Stage line by line*).
@@ -73,13 +73,13 @@ public enum PreviewCatalog {
                 // verdict overlay is in both appearances for the reason the shortcuts are — plus
                 // once refused, which is the one state its own colour appears in.
                 PreviewCase(.pullRequest, notice: .truncated),
-                // Issue #58: the markers and the counts, on the one fixture that has comments. The
+                // The markers and the counts, on the one fixture that has comments. The
                 // popover deliberately gets no screen reference — its card is covered by two
                 // component cases instead — so this is the diff *underneath* it.
                 PreviewCase(.pullRequest, comments: .marked),
                 PreviewCase(.pullRequest, .dark, comments: .marked),
                 // The pull request card, in both appearances: its fact rows are where the four state colours
-                // and the two verdict ones are defined twice (issue #80).
+                // and the two verdict ones are defined twice.
                 PreviewCase(.pullRequest, info: true),
                 PreviewCase(.pullRequest, .dark, info: true),
                 PreviewCase(.pullRequest, submit: .choosing),
@@ -307,7 +307,7 @@ public struct PreviewCase: Identifiable, Hashable, Sendable, CustomStringConvert
         }
     }
 
-    /// What the comment surface shows on a screen (issue #58). The popover itself is deliberately not
+    /// What the comment surface shows on a screen. The popover itself is deliberately not
     /// an axis: the system's own chrome is not this app's pixels, so the card is pinned by two component
     /// cases and this covers the markers and the counts the diff and the tree carry.
     public enum Comments: String, Hashable, Sendable {

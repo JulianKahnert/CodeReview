@@ -6,7 +6,7 @@ import Testing
 
 /// The one thing about a hunk's body no `TestStore` and no reference image can measure: SwiftUI
 /// lays a `Text` out at any size and stops *drawing* one past a budget, so a long file's deletion
-/// came out as tints and line numbers with no code between them (issue #151).
+/// came out as tints and line numbers with no code between them.
 ///
 /// Proved by rendering, because rendering is the only place the failure exists — the layout of the
 /// blank body was correct to the point.

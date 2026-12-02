@@ -3,7 +3,7 @@ import SwiftUI
 /// The gutter's text, resolved once per string instead of once per frame.
 ///
 /// Resolving a `Text` costs about as much again as drawing it, and the gutter reads the same on
-/// every frame of a scroll — so the canvas keeps what it resolved and only redraws it (#171).
+/// every frame of a scroll — so the canvas keeps what it resolved and only redraws it.
 final class GutterTextCache {
     private var theme: Theme?
     private var numbers: [String: GraphicsContext.ResolvedText] = [:]

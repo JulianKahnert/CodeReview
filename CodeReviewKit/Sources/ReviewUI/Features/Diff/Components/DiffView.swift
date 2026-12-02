@@ -53,7 +53,7 @@ struct DiffView: View {
         .overlay(alignment: .topLeading) {
             // Never alongside a row's own card: two composers claim the keyboard back from each
             // other until AppKit's "more Update Constraints in Window passes than there are views
-            // in the window" guard fires (#157).
+            // in the window" guard fires.
             if comments != nil, !rows.contains(where: \.carriesCommentAnchor) {
                 popover
             }
@@ -234,7 +234,7 @@ private struct DiffMove: Equatable {
     ///
     /// A **fold** is deliberately not one, even though it looks like a step: its own curve is
     /// already changing the content height, and an animated aim cannot be corrected against a
-    /// layout that is still moving — the row lands beside where it was going (issue #133). The
+    /// layout that is still moving — the row lands beside where it was going. The
     /// fold's motion is the lines collapsing; the re-aim underneath it is a placement.
     ///
     /// A file change and a re-read never glide for the same reason, one layer up: the rows under

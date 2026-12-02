@@ -6,7 +6,7 @@ import Testing
 
 @testable import ReviewUI
 
-/// `hunkContents` re-shapes the whole file on every read (#171): `HunkRunCache`'s one-slot memo is
+/// `hunkContents` re-shapes the whole file on every read: `HunkRunCache`'s one-slot memo is
 /// what stops a scroll frame from paying that cost again. This suite pins the regression — a
 /// sequence of reads and scroll-frame actions that change nothing resolves once — and, for each of
 /// `HunkRunCache.ContentKey`'s eleven fields, that changing it alone still invalidates the memo.
@@ -203,7 +203,7 @@ struct HunkContentMemoTests {
 // MARK: - The big-file fixture
 
 /// A single hunk of `count` lines, cycling through addition/removal/context — what a scroll frame
-/// resolves against in the running app (#171).
+/// resolves against in the running app.
 private func bigFile(lines count: Int) -> ChangedFile {
     var lines: [DiffLine] = []
     for index in 0..<count {

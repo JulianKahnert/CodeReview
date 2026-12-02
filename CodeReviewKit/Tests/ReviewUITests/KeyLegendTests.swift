@@ -258,7 +258,7 @@ struct KeyLegendTests {
                 KeyLegend.Chip(caps: ["i"], label: "Edit the hunk, opening at the line under the cursor"),
                 KeyLegend.Chip(caps: ["t"], label: "Add a review TODO above the line under the cursor")
             ]),
-            // The layer a pull request has and a working tree does not (issue #58). `Esc` reads as
+            // The layer a pull request has and a working tree does not. `Esc` reads as
             // one line because it is one key: it unwinds the composer, then the layer.
             KeyLegend.Section(title: "Comments", chips: [
                 KeyLegend.Chip(caps: ["i"], label: "Reply to the selected comment, or edit the selected proposal"),

@@ -23,7 +23,7 @@ struct Git2RepositoryTests {
 
         let opened = try Git2Repository.discover(from: nested)
         // The panel's grant covers the chosen folder; this is the call that finds what lies above
-        // it, which is why the sandbox has to ask about it separately (issue #48 §4).
+        // it, which is why the sandbox has to ask about it separately.
         #expect(opened.workdir == repository.url.standardizedFileURL)
     }
 

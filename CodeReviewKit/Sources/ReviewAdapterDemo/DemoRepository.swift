@@ -21,7 +21,7 @@ public enum DemoRepository: String, CaseIterable, Sendable {
     /// stage splits by itself (ADR-009).
     case splitChanges
     /// Content staged and then reverted on disk, beside an ordinary edit the index also holds —
-    /// the residue row and a viewed hunk on one screen (issue #86).
+    /// the residue row and a viewed hunk on one screen.
     case residueChange
     /// A pull request rather than a working tree: it is opened with a `github.com` URL, so
     /// `isPullRequest` is true and the PR-only affordances are reachable in a preview. It carries
@@ -328,7 +328,7 @@ extension DemoRepository {
     ]
 
     /// A file staged and reverted, whose review shows both an in-progress hunk, poisoned by the
-    /// residue past it, and the residue no display hunk reaches on its own (issue #86).
+    /// residue past it, and the residue no display hunk reaches on its own.
     private static let residueChangeFiles: [ChangedFile] = [
         ChangedFile(
             path: "Sources/App/FeatureFlags.swift",
@@ -774,7 +774,7 @@ extension DemoRepository {
     ]
 
     /// The card's own fixture, deliberately mixed: approved, CI failing and a merge the host is
-    /// blocking puts all three of its colours on one screen (issue #80).
+    /// blocking puts all three of its colours on one screen.
     private static let pullRequestFacts = PullRequestFacts(
         title: "Read the GitHub seam through one transport",
         body: """

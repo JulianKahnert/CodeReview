@@ -317,7 +317,7 @@ struct SubmitCardStates: View {
     private static let choosing = card(.pullRequest)
 
     /// The verdict GitHub refuses wordless, with the words that let it out — and the state the box
-    /// holds the keyboard in (issue #122).
+    /// holds the keyboard in.
     private static let commented = card(
         .pullRequest,
         choice: .comment,

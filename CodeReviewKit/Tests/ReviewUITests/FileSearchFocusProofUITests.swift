@@ -72,7 +72,7 @@ struct FileSearchFocusProofUITests {
             "the field never resigned the keyboard"
         )
 
-        // The handback: a review left deaf behind a closed field is the same bug #157/#130 shipped
+        // The handback: a review left deaf behind a closed field is the same bug an earlier release shipped
         // one surface along — proven by a key actually moving the cursor, not by first responder
         // alone. `k`, not `j`: `warmUp` already stepped forward, possibly onto the last file, and
         // no-wrap would then read a live key as a deaf review (ADR-003).

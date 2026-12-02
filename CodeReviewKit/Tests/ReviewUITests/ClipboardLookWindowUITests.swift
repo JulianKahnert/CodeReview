@@ -8,7 +8,7 @@ import Testing
 
 @testable import ReviewUI
 
-// Real windows, because the trigger under test is the window's own key status (issue #101): the
+// Real windows, because the trigger under test is the window's own key status: the
 // clipboard look must fire in the key window's store and in no other — a process-wide activation
 // listener kept firing in closed windows' scenes and claimed the look for a card nobody could see.
 @Suite("Clipboard look windows", .serialized, .dependencies { $0.mcpBridge = .previewValue })
@@ -41,7 +41,7 @@ struct ClipboardLookWindowUITests {
         try await settle { stores.0.launch.suggestion != nil }
         #expect(stores.0.launch.suggestion?.locator.webURL == firstCopy)
 
-        // The reviewer closes the window; the store behind it lives on (issue #101).
+        // The reviewer closes the window; the store behind it lives on.
         firstWindow.dismiss()
 
         changeCount.setValue(8)

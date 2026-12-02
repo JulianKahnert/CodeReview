@@ -132,7 +132,7 @@ struct AppFeatureTests {
                     state.launch.$recentReviews.withLock { $0 = [recorded(.demoRepository)] }
                     // The same repository both times: holding its new grant and releasing its own
                     // old one nets to the same single count either way, which is the count
-                    // deliberately not noticing a review replaced by itself (issue #101).
+                    // deliberately not noticing a review replaced by itself.
                     state.$reviewsOnScreen.withLock { $0 = onScreen(.demoRepository) }
                 }
             }
@@ -426,7 +426,7 @@ struct AppFeatureTests {
         #expect(store.state.launch.hasSweptFullStore)
     }
 
-    // MARK: - Manual refresh (issue #56)
+    // MARK: - Manual refresh
 
     @Test("⌘R with a review installed re-reads it and raises the toolbar's spinner", .tags(.manualRefresh))
     func refreshWithAReviewRereadsIt() async {
@@ -597,7 +597,7 @@ struct AppFeatureTests {
         await store.send(.launch(.tokenPrompt(.gitHubCLITokenRequested)))
         await store.receive(\.launch.tokenPrompt.tokenChanged) {
             // The review the saved token opens settles with this hop: shared state is held
-            // against the first assertion the chain reaches (issue #101).
+            // against the first assertion the chain reaches.
             $0.$reviewsOnScreen.withLock { $0 = onScreen(pullRequest) }
             $0.launch.tokenPrompt?.token = "gho_from_the_cli\n"
         }
@@ -652,7 +652,7 @@ struct AppFeatureTests {
         #expect(store.state.review?.loadFailure == error.localizedDescription)
     }
 
-    // MARK: - The grant (issue #48)
+    // MARK: - The grant
 
     @Test("The grant goes with the review it belongs to", .tags(.repositoryGrant))
     func replacingAReviewGivesItsGrantBack() async {
@@ -710,7 +710,7 @@ struct AppFeatureTests {
         releasedGrants.withValue { #expect($0 == [first]) }
     }
 
-    // MARK: - Leaving a review (issue #120)
+    // MARK: - Leaving a review
 
     @Test("Leaving a review gives its grant back and puts the chooser up", .tags(.leaveReview))
     func leavingAReviewReleasesItsGrantAndTheOnScreenHold() async {
@@ -791,7 +791,7 @@ struct AppFeatureTests {
     /// `.searchable`'s own teardown writes its text binding back to `""` one render after `review`
     /// goes `nil` — late enough that the scoped child store the view still holds is one `ifLet`
     /// has already let go of. The query has to be empty *before* that render, or the write lands
-    /// as a live send into a store TCA no longer owns (issue #183).
+    /// as a live send into a store TCA no longer owns.
     @Test("Leaving a review with a kept query clears it first, ahead of .searchable's own teardown write",
           .tags(.fileSearch))
     func leavingWithAKeptQueryClearsItFirst() async {
@@ -946,7 +946,7 @@ struct AppFeatureTests {
         #expect(store.state.launch.recentReviews.count == 2)
     }
 
-    // MARK: - A worktree's second grant (issue #48)
+    // MARK: - A worktree's second grant
 
     @Test(
         "An ordinary repository opened over a worktree gives both grants back and inherits neither",
@@ -1134,7 +1134,7 @@ struct AppFeatureTests {
         #expect(store.state.launch.recentReviews == [row])
     }
 
-    // MARK: - The clipboard offer (issue #101)
+    // MARK: - The clipboard offer
 
     @Test("Coming forward looks at the clipboard, and ⌘R deliberately never does",
           .tags(.clipboardSuggestion))
@@ -1156,7 +1156,7 @@ struct AppFeatureTests {
         await store.skipReceivedActions()
         #expect(looks.value == 1)
 
-        // ⌘R means *ask this surface again*, not *offer me something else* (issue #56).
+        // ⌘R means *ask this surface again*, not *offer me something else*.
         await store.send(.refreshRequested)
         await store.skipReceivedActions()
         #expect(looks.value == 1)

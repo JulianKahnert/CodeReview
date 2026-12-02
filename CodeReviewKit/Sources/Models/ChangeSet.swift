@@ -43,7 +43,7 @@ public struct ChangeSet: Equatable, Sendable {
         case noReviewYet
         /// The comment threads could not be read, while the files could. The review opens without
         /// them, and says so: silence would be indistinguishable from a pull request nobody has
-        /// commented on (issue #58).
+        /// commented on.
         case commentsUnavailable
     }
 }

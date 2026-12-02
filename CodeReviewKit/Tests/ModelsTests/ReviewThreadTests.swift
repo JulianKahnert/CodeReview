@@ -3,7 +3,7 @@ import Testing
 
 @testable import Models
 
-/// What a thread says about the work still in it, which the gutter marker's colour reads (#74).
+/// What a thread says about the work still in it, which the gutter marker's colour reads.
 @Suite("Review thread")
 struct ReviewThreadTests {
     private func thread(_ comments: ReviewThread.Comment...) -> ReviewThread {

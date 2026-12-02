@@ -53,7 +53,7 @@ struct LaunchFeatureTests {
         let dependencies = store.dependencies
 
         // What a row carries is the *grant*, not the path it was given for: a path grants nothing
-        // after a relaunch under the sandbox (issue #48). The path is how the row is labelled and
+        // after a relaunch under the sandbox. The path is how the row is labelled and
         // how it is recognised again, and nothing else.
         await store.send(.repositoryOpened(first)) { state in
             matchingGrants(dependencies) {
@@ -129,7 +129,7 @@ struct LaunchFeatureTests {
         #expect(store.state.recentContents.contains { $0.row.label == "repo19" } == false)
     }
 
-    // MARK: - The sweep (issue #56)
+    // MARK: - The sweep
 
     @Test("A working-tree row whose bookmark no longer resolves is gone, with no banner", .tags(.staleRecentRows))
     func aStaleWorkingTreeRowIsSweptSilently() async {
@@ -148,7 +148,7 @@ struct LaunchFeatureTests {
         // `hasSweptFullStore` flips inside `fullSweepRequested`'s own handler now, sent right
         // after the window's own answer — but every `receive` below shares the one `@Shared` box,
         // so the flip is observable at the first one that runs, not tied to which action caused
-        // it (issue #118 re-check).
+        // it.
         await store.receive(\.staleRowsFound) {
             $0.$recentReviews.withLock { $0 = [] }
             $0.$hasSweptFullStore.withLock { $0 = true }
@@ -655,7 +655,7 @@ struct LaunchFeatureTests {
         // Held open, so the second `chooserAppeared` genuinely arrives while the first's own
         // effect is still out at `reviewRequests.reviewRequests()` — an endpoint that answered at once
         // would let the first effect finish before the second could race it, and the case would
-        // prove nothing (issue #118 re-check).
+        // prove nothing.
         let held = AsyncStream<Void>.makeStream()
         let sweepCount = LockIsolated(0)
         emptyTheChooser()
@@ -758,7 +758,7 @@ struct LaunchFeatureTests {
         await store.receive(\.tokenPrompt.gitHubCLIAvailable)
     }
 
-    // MARK: - Chooser keys (issue #172)
+    // MARK: - Chooser keys
 
     @Test(
         "Entering the chooser selects its top row, and the row a group lands above it takes over",
@@ -1300,7 +1300,7 @@ struct LaunchFeatureTests {
         #expect(store.state.tokenPrompt?.token.isEmpty == true)
     }
 
-    // MARK: - The grant (issue #48)
+    // MARK: - The grant
 
     @Test("A folder inside a repository asks once for the toplevel the review needs", .tags(.repositoryGrant))
     func aChoiceBelowTheRootAsksForTheRoot() async {
@@ -1410,7 +1410,7 @@ struct LaunchFeatureTests {
         #expect(store.state.recentReviews.isEmpty)
     }
 
-    // MARK: - A worktree's second grant (issue #48)
+    // MARK: - A worktree's second grant
 
     @Test(
         "A worktree asks for the repository its git data lives in, and still opens at the worktree",
@@ -1558,7 +1558,7 @@ struct LaunchFeatureTests {
         await store.receive(\.delegate.openWorkingTree)
     }
 
-    // MARK: - A folder handed over from outside (issue #131)
+    // MARK: - A folder handed over from outside
 
     @Test("A folder handed over from outside opens it", .tags(.terminalOpen))
     func aFolderHandedOverOpensIt() async {
@@ -1698,7 +1698,7 @@ struct LaunchFeatureTests {
         #expect(store.state.terminalPrompt != nil)
     }
 
-    // MARK: - Copy Terminal Command… (issue #89)
+    // MARK: - Copy Terminal Command…
 
     @Test("Requesting the card puts it up, and a second ask while it is up is a no-op", .tags(.terminalCommand))
     func requestingTheCardPutsItUp() async {
@@ -1781,7 +1781,7 @@ struct LaunchFeatureTests {
         releasedGrants.withValue { #expect($0 == [worktree]) }
     }
 
-    // MARK: - The clipboard offer (issue #101)
+    // MARK: - The clipboard offer
 
     @Test("A copied address is offered, and the host fills in the title and the state",
           .tags(.clipboardSuggestion))

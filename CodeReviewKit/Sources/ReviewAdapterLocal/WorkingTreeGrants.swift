@@ -61,7 +61,7 @@ extension WorkingTreeGrants: DependencyKey {
                 // An unplugged drive is not a deleted repository, and probing one would mount it.
                 guard Self.volumeIsMounted(entry.path) else { continue }
                 // Resumed and given back, not just resolved: a bookmark can resolve while the
-                // sandbox still refuses to start the scope behind it (issue #118 re-check).
+                // sandbox still refuses to start the scope behind it.
                 guard Self.holdGrant(grant) else {
                     stale.insert(grant)
                     GrantStore.remove(grant)

@@ -1030,7 +1030,7 @@ struct DiffFeatureTests {
         #expect(store.state.lineMode == nil)
     }
 
-    // MARK: - The visible-row entry seed (issue #85)
+    // MARK: - The visible-row entry seed
 
     @Test("topRowChanged records what the view reports")
     func isolatedTopRowChanged() async {

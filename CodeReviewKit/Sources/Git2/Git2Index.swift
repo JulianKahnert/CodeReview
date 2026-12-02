@@ -99,8 +99,7 @@ public final class Git2Index {
     /// symlink as the path it names, a submodule as the commit it stands at.
     ///
     /// Deliberately not used for anything a filter would touch: libgit2 runs no external filter, so
-    /// a path whose content git would clean through one has to be refused before it reaches here
-    /// (issue #48).
+    /// a path whose content git would clean through one has to be refused before it reaches here.
     ///
     /// - Throws: ``Git2Error`` when the file cannot be read.
     public func addFromWorkingTree(_ path: String) throws {
@@ -227,7 +226,7 @@ extension Git2Repository {
     /// This is what tells an LFS-tracked path from an ordinary one. libgit2 registers drivers for
     /// `crlf` and `ident` and for nothing else, so a path that names any *other* filter would pass
     /// through unfiltered — writing a file's bytes where a pointer belongs, which is corruption
-    /// rather than degradation (issue #48). The answer is the attribute rather than a loaded filter
+    /// rather than degradation. The answer is the attribute rather than a loaded filter
     /// list on purpose: `git_filter_list_load` silently omits the driver it cannot run, so the list
     /// is empty in exactly the case that has to be caught.
     ///

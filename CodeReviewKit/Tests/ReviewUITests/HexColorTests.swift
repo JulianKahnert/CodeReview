@@ -3,7 +3,7 @@ import Testing
 @testable import ReviewUI
 
 /// The arithmetic the label chip's colour is built on: parsing six hex digits, and pulling
-/// brightness into a band without moving hue or saturation (issue #102).
+/// brightness into a band without moving hue or saturation.
 @Suite("Hex colour")
 struct HexColorTests {
     @Test("Six hex digits parse in either case, and anything else is refused")

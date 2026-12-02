@@ -248,7 +248,7 @@ struct SubmitReviewFeatureTests {
         #expect(state.canUndoLastEdit)
     }
 
-    // MARK: - The comment the verdict carries (issue #122)
+    // MARK: - The comment the verdict carries
 
     @Test("The comment typed on the card is what reaches the seam", .tags(.verdictComment))
     func theTypedCommentReachesTheSeam() async {
@@ -375,7 +375,7 @@ struct SubmitReviewFeatureTests {
         #expect(store.state.submit?.choice == .comment)
 
         // The button's own press, which is what the pointer sends: no key stands for it from in
-        // here, where `↩` is a newline (issue #122).
+        // here, where `↩` is a newline.
         await store.send(.submit(.confirmed))
         await store.settle()
         #expect(verdicts.value.isEmpty, "the reducer's guard, not the disabled button, is what refuses")
@@ -449,7 +449,7 @@ struct SubmitReviewFeatureTests {
         #expect(store.state.submit?.overlayContent.message.kind == .commitMessage)
 
         // A commit has to be worded, so the second press only reaches `conclude` once the box
-        // holds one (issue #122).
+        // holds one.
         await store.send(.submit(.messageChanged("approved"))) { $0.submit?.message = "approved" }
         await store.press(.return, .command)
         await store.receive(\.submit.submitted)

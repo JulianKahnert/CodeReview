@@ -257,7 +257,7 @@ struct MarkAdvanceTests {
         #expect(lineStore.state.focus == .lines)
     }
 
-    // MARK: - With the filter on as well (issue #109)
+    // MARK: - With the filter on as well
 
     @Test(
         "The advance and the filter hold together: no row vanishes under the press that ticked it",

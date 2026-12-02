@@ -4,7 +4,7 @@ import Models
 import ReviewAdapterGitHub
 import ReviewAdapterLocal
 
-/// The one place both adapters are seen at once (#118): everywhere else, `Models` and its port are
+/// The one place both adapters are seen at once: everywhere else, `Models` and its port are
 /// the whole of what a target may know about the seam. `@retroactive` because neither `ReviewAdapter`
 /// nor `DependencyKey` is declared here — the conformance belongs to the app, not to `Models`, which
 /// would otherwise have to import both adapters to state it.

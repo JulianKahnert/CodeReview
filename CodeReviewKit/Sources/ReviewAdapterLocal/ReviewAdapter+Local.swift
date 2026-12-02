@@ -179,8 +179,8 @@ extension ReviewAdapter {
 ///
 /// Why at all: the `git` on a Mac is the Command Line Tools shim, absent on a clean machine, and a
 /// sandboxed child process inherits the sandbox *and* the container as `$HOME` — so `~/.gitconfig`
-/// silently becomes a different, empty file and `core.excludesFile` stops existing without a word
-/// (issue #48). A library call has neither problem, which is what let the shell-out go entirely
+/// silently becomes a different, empty file and `core.excludesFile` stops existing without a word.
+/// A library call has neither problem, which is what let the shell-out go entirely
 /// (ADR-007).
 ///
 /// Every entry point is one synchronous pass hopped off the caller's actor exactly once: these are

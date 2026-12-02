@@ -96,7 +96,7 @@ struct SettingsFeature {
         case authorEmailChanged(String)
         case sectionSelected(SettingsSection)
         /// Settings ▸ General ▸ *Show the Tour Again* — re-arms the guided tour's own five steps.
-        /// The chooser's token tip (#143) keeps the eligibility rules it was given.
+        /// The chooser's token tip keeps the eligibility rules it was given.
         case tourReplayRequested
         /// Settings ▸ General ▸ the support address — composes a mail to the app's author.
         case supportRequested
@@ -175,7 +175,7 @@ struct SettingsFeature {
                 state.$derivedDataGrant.withLock { $0 = grant }
                 state.derivedDataLabel = workingTreeGrants.label(grant)
                 // The new grant is written and shown before the old one goes back, the same order
-                // a repository's own replacement holds to (issue #48).
+                // a repository's own replacement holds to.
                 if let previous {
                     workingTreeGrants.release(previous)
                 }

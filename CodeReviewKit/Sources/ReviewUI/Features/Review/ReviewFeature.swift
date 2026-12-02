@@ -200,7 +200,7 @@ public struct ReviewFeature {
             fileTree.rebuild()
         }
 
-        /// The one funnel for the comments: hands them to both children that render them (issue #58).
+        /// The one funnel for the comments: hands them to both children that render them.
         /// Deliberately does not reclamp, and deliberately not `@Shared` — a child holding a reader
         /// over this feature's box would stop it being a value.
         mutating func writeThreads(_ threads: [ReviewThread]) {
@@ -492,7 +492,7 @@ public struct ReviewFeature {
         /// repository itself to go back to the default.
         case xcodeProjectChosen(URL)
         /// The seam's answer to a committed draft. It rides here rather than inside the comment
-        /// layer because the layer holds no repository to check a late answer against (issue #58).
+        /// layer because the layer holds no repository to check a late answer against.
         case commentSaved(Result<Void, any Error>, Annotation, review: ReviewRef)
         /// The same answer for words that began as a proposal, which the host having them takes out of
         /// the store.
@@ -1237,7 +1237,7 @@ public struct ReviewFeature {
                 // Cleared here, ahead of the parent nilling this state: `.searchable` writes its
                 // own text binding back to `""` one render after that, into a store `ifLet` has
                 // already released, and the query has to already read empty by then or that write
-                // is a live send into a state that is gone (issue #183).
+                // is a live send into a state that is gone.
                 state.fileTree.endSearch(clearing: true)
                 return .send(.delegate(.leftForChooser))
             }

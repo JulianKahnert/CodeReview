@@ -98,7 +98,7 @@ struct AppWindowUITests {
         window.dismiss()
 
         // Only a real window proves `.onDisappear` fires; without it the offer for this review
-        // would stay suppressed for the rest of the session (issue #101).
+        // would stay suppressed for the rest of the session.
         try await settle { reviewsOnScreen.holds(review) == false }
     }
 }

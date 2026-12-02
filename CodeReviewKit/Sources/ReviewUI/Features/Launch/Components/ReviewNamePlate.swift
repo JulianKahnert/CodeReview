@@ -30,8 +30,7 @@ struct ReviewNamePlate: View {
                 .frame(width: 20)
             VStack(alignment: .leading, spacing: 1) {
                 // No foreground modifier at all, so a selected row reads `.primary` — white on
-                // the selection fill in light mode, which no concrete `Theme` colour can do
-                // (issue #56).
+                // the selection fill in light mode, which no concrete `Theme` colour can do.
                 Text(isAwaitingTitle ? "A title on its way" : title)
                     .font(theme.fonts.label)
                     .lineLimit(titleLines, reservesSpace: true)
@@ -50,7 +49,7 @@ struct ReviewNamePlate: View {
     }
 
     /// `.secondary` rather than a colour of the palette where the state is unknown: it is what the
-    /// glyph has always been, and it is the style that inverts on the selected row (issue #56).
+    /// glyph has always been, and it is the style that inverts on the selected row.
     private var tint: AnyShapeStyle {
         state.map { AnyShapeStyle(theme.colors.state(for: $0)) } ?? AnyShapeStyle(.secondary)
     }

@@ -72,7 +72,7 @@ public struct DiffFeature {
 
         public var editor: EditorFeature.State
         public var lineMode: LineModeFeature.State?
-        /// The comment layer, absent until `c` opens it (issue #58). A place *in* a file, like the
+        /// The comment layer, absent until `c` opens it. A place *in* a file, like the
         /// line layer: any selection gesture leaves it.
         public internal(set) var comments: CommentsFeature.State?
 

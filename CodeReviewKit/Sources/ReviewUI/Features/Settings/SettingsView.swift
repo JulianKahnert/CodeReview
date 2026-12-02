@@ -4,7 +4,7 @@ import Models
 import SwiftUI
 
 /// The app's preferences window, opened with ⌘, (*Menu bar*): a sidebar over six grouped
-/// sections (#156), the shape Xcode's own Settings uses once a single pane has outgrown a `Form`.
+/// sections, the shape Xcode's own Settings uses once a single pane has outgrown a `Form`.
 public struct SettingsView: View {
     @State private var store = Store(initialState: SettingsFeature.State()) { SettingsFeature() }
     @Environment(\.colorScheme) private var colorScheme

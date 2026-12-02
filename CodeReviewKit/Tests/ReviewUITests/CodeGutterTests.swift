@@ -5,7 +5,7 @@ import Testing
 
 /// The gutter's geometry, asserted as the strings it hands the canvas. It used to derive all of
 /// this per row, per frame — the widest number rescanned for every line of the hunk, which is what
-/// made a big file's scroll hitch (#171). These are the answers that refactor may not change.
+/// made a big file's scroll hitch. These are the answers that refactor may not change.
 @Suite("Code gutter")
 struct CodeGutterTests {
     private func gutter(_ pairs: [(Int?, Int?)]) -> CodeGutter {

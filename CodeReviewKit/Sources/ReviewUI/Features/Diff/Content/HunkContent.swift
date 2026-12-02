@@ -79,7 +79,7 @@ public struct HunkContent: Identifiable, Equatable, Sendable {
     }
 
     /// Whether the popover hangs anywhere in this part, on its header or on one of its lines — the
-    /// question the pane's own fallback anchor asks before mounting a card of its own (#157).
+    /// question the pane's own fallback anchor asks before mounting a card of its own.
     public var carriesCommentAnchor: Bool {
         isCommentAnchor || lines.contains(where: \.isCommentAnchor)
     }

@@ -76,7 +76,7 @@ public struct ComponentCase: Identifiable, Hashable, Sendable, CustomStringConve
         /// comment past two lines — the case a field that stops growing clips — and one about the
         /// whole file, which is the third heading the card has.
         case commentComposer
-        /// The verdict card's five states side by side (issue #95, #122). Visible in the catalogued
+        /// The verdict card's five states side by side. Visible in the catalogued
         /// screens too, but the state this reference exists for — a verdict on its way — is in
         /// none of them: a real submission answers before the next frame renders.
         case submitCard
@@ -87,7 +87,7 @@ public struct ComponentCase: Identifiable, Hashable, Sendable, CustomStringConve
         /// included, neither of which a catalogued screen can reach.
         case reviewDecisionBadge
         /// The card's label chips: three ordinary labels, a truncated name, the two clamp
-        /// extremes, a malformed hex and the empty state (issue #102).
+        /// extremes, a malformed hex and the empty state.
         case pullRequestLabels
         case reviewProgress
         case viewedCheckbox
@@ -101,10 +101,9 @@ public struct ComponentCase: Identifiable, Hashable, Sendable, CustomStringConve
         /// The offer made for a pull request address found on the clipboard: the address alone,
         /// and the two shapes it takes once the host has answered (*Open a pull request*).
         case pullRequestSuggestion
-        /// Why a second folder panel is about to open, in both of the shapes that ask for one
-        /// (issue #48 §4).
+        /// Why a second folder panel is about to open, in both of the shapes that ask for one.
         case repositoryRootPrompt
-        /// CodeReview ▸ Copy Terminal Command…'s card, plain and mid-copy-acknowledge (issue #89).
+        /// CodeReview ▸ Copy Terminal Command…'s card, plain and mid-copy-acknowledge.
         case terminalCommand
         /// The settings window's six section bodies in one grouped form, without the sidebar
         /// (*Menu bar*).
@@ -146,7 +145,7 @@ public struct ComponentCase: Identifiable, Hashable, Sendable, CustomStringConve
         case .jumpBar: CGSize(width: 620, height: 180)
         case .fileRow: CGSize(width: 260, height: 160)
 
-        // Eight rows now that a `heading: nil` row proves the blank banner is gone (#169), each
+        // Eight rows now that a `heading: nil` row proves the blank banner is gone, each
         // the same height as the seven that were here before.
         case .hunkHeader: CGSize(width: 620, height: 174)
         case .hunkBody: CGSize(width: 620, height: 260)
@@ -166,7 +165,7 @@ public struct ComponentCase: Identifiable, Hashable, Sendable, CustomStringConve
         case .commentComposer: CGSize(width: 420, height: 1360)
 
         // The card's own 360 pt plus its padding, six states stacked — each carrying the box
-        // under the verdicts, which is five lines tall in every one of them (issue #122).
+        // under the verdicts, which is five lines tall in every one of them.
         case .submitCard: CGSize(width: 460, height: 2180)
         case .pullRequestBadge: CGSize(width: 240, height: 90)
 

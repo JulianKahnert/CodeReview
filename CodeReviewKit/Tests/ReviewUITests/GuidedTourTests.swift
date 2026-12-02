@@ -193,7 +193,7 @@ struct GuidedTourTests {
     func descendingRetiresFileModeOnce() async {
         let retired = LockIsolated<[TourStep]>([])
         var state = ReviewFeature.State.loaded(.mixedChanges, focus: .fileList)
-        // Only the live step retires (issue #155's review round): the fixture has to say so, or
+        // Only the live step retires: the fixture has to say so, or
         // descending would rightly leave `retired` empty.
         state.tourStep = .fileMode
         let store = TestStore(initialState: state) {

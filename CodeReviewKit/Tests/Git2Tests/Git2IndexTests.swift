@@ -8,7 +8,7 @@ import Testing
 /// Everything here is checked against the `git` binary rather than against libgit2, because
 /// agreeing with itself is exactly what a ported index write must not be allowed to do: what
 /// matters is that `git` sees the entry the mark meant to record, and that libgit2 sees the
-/// attribute `git check-attr` reports (issue #48).
+/// attribute `git check-attr` reports.
 @Suite("Git2 index")
 struct Git2IndexTests {
     @Test("A blob written and pointed at is what git reads back out of the index")
@@ -171,8 +171,8 @@ struct Git2IndexTests {
         try repository.commitAll("first")
 
         // libgit2 has a driver for `crlf` and `ident` and for nothing else, so a path naming any
-        // other filter would be staged unfiltered — which is why the name has to be visible at all
-        // (issue #48). Held against `git check-attr`, so the refusal gate answers what git does.
+        // other filter would be staged unfiltered — which is why the name has to be visible at all.
+        // Held against `git check-attr`, so the refusal gate answers what git does.
         #expect(
             try TemporaryRepository.git(["check-attr", "filter", "--", "asset.bin"], in: repository.url)
                 == "asset.bin: filter: lfs\n"

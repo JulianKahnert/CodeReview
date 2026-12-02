@@ -137,7 +137,7 @@ struct ThemeTests {
         #expect(colors.emphasisBackground(for: .addition) != colors.emphasisBackground(for: .removal))
     }
 
-    // MARK: - Label colours (issue #102)
+    // MARK: - Label colours
 
     @Test("A malformed hex falls back to the quiet foreground", .tags(.pullRequestLabels))
     func aMalformedHexFallsBackToTheQuietForeground() {

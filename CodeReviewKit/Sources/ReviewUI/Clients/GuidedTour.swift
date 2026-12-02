@@ -13,7 +13,7 @@ public struct GuidedTour: Sendable {
     /// Retires one step, so `TipGroup(.ordered)` moves to the next.
     public var retire: @Sendable (TourStep) async -> Void
     /// Re-arms every step, for Settings ▸ General. The chooser's token tip is untouched — it has
-    /// its own eligibility (#143), not this datastore's.
+    /// its own eligibility, not this datastore's.
     public var rearm: @Sendable () async -> Void
 }
 
@@ -45,7 +45,7 @@ extension GuidedTour: DependencyKey {
         },
         rearm: {
             // Not `Tips.resetDatastore()`: that is process-wide and would re-arm the chooser's
-            // token tip too, whose eligibility (#143) deliberately ties to a working credential.
+            // token tip too, whose eligibility deliberately ties to a working credential.
             await OpenRepositoryTip().resetEligibility()
             await WelcomeTip().resetEligibility()
             await FileModeTip().resetEligibility()

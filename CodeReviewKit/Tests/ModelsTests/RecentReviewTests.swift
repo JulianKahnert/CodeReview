@@ -48,7 +48,7 @@ struct RecentReviewTests {
         #expect(rows == [second])
     }
 
-    // MARK: - The pull-request cap (issue #146)
+    // MARK: - The pull-request cap
 
     @Test("Recording a twenty-first pull-request row drops the oldest pull-request row", .tags(.recentReviews))
     func recordingCapsPullRequestsAtTheDisplayLimit() {

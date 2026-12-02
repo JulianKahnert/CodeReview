@@ -136,7 +136,7 @@ enum GrantStore {
     }
 
     /// The id already granted to `path`, read-only — so `grantForTesting` can answer a repeated
-    /// read without writing (issue #118 re-check).
+    /// read without writing.
     static func id(forPath path: String) -> GrantID? {
         entry(forPath: path)?.id
     }

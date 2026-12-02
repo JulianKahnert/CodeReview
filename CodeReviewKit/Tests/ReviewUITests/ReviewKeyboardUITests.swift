@@ -443,7 +443,7 @@ struct ReviewKeyboardUITests {
     /// Proves the whole view→store leg for real: nothing here sets `topVisibleRowID` by hand, so a
     /// break in the wiring — `PaneLayout.rowID(atContentY:)` fed from `.onScrollGeometryChange` —
     /// would answer with the hunk's first change (line 0) instead of one seeded from where the
-    /// pane actually is (issue #85).
+    /// pane actually is.
     ///
     /// Scrolled by a real wheel event, not `⌃j`: the wheel is how a reviewer moves through a hunk
     /// that outgrows the pane, and it is the only path that proves the report without the pane's
@@ -868,7 +868,7 @@ struct ReviewKeyboardUITests {
     /// The step-6 pitfall named in the plan: `HunkEditor` is a focused `TextEditor` with
     /// `.scrollDisabled(true)` inside the pane's own `ScrollView`, and AppKit's own
     /// scroll-to-caret behaviour on first responder is not this app's to configure — only a real
-    /// window proves it does not fight the nearest-edge reveal (ADR-003, issue #85).
+    /// window proves it does not fight the nearest-edge reveal (ADR-003).
     @Test("i opens with the caret already on screen, seeded from where the pane really is", .tags(.lineAnchoredEdit))
     func iOpensOnScreenFromTheRealScrollPosition() async throws {
         // Far taller than the pane, so the whole hunk becoming one editor view is the case the
@@ -928,7 +928,7 @@ struct ReviewKeyboardUITests {
         #expect(cursorLine > 5, "expected the caret seeded well past the hunk's first line, got \(cursorLine)")
         // Known issue, found by this test: `diffReveal` asks correctly for `.nearestEdge`, but
         // SwiftUI re-aims on its own once the tall, previously-unmeasured editor row is measured.
-        withKnownIssue("A tall hunk's editor still jumps the pane to its own top edge (issue #85)") {
+        withKnownIssue("A tall hunk's editor still jumps the pane to its own top edge") {
             #expect(abs(diff.contentView.bounds.origin.y - before) < 1)
         }
     }
@@ -2224,7 +2224,7 @@ struct ReviewKeyboardUITests {
     /// same path as `press`: `sendEvent` on the window hands the key straight to its first responder,
     /// and while a text surface of the review's own holds that, the review's single `.onKeyPress`
     /// never sees the press at all — so a case that has to exercise *the handler's* answer over an
-    /// open draft has to come in this way (issue #58).
+    /// open draft has to come in this way.
     private func pressThroughApplication(_ key: Key, on window: NSWindow) {
         guard let event = keyEvent(key, on: window) else { return }
         NSApp.sendEvent(event)
@@ -2264,8 +2264,8 @@ struct ReviewKeyboardUITests {
         /// Ctrl and a letter, which AppKit sends as the matching control character while
         /// still reporting the letter with the modifiers taken off.
         case control(Character)
-        /// Command and a character — `⌘⏎`, which AppKit reports with the character intact
-        /// (issue #58). Its own case because the review binds no other ⌘ combination.
+        /// Command and a character — `⌘⏎`, which AppKit reports with the character intact.
+        /// Its own case because the review binds no other ⌘ combination.
         case command(Character)
         /// ⌃⌘ and ⌘⌥ with a letter: the two sidebar-toggle shortcuts reported in the wild, which
         /// this app binds to nothing and must keep binding to nothing (ADR-003).

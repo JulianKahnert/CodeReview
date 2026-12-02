@@ -18,7 +18,7 @@ import TestSupport
 struct WorkingTreeGrantsTests {
     private let grants = WorkingTreeGrants.liveValue
 
-    // MARK: - The grant flow (issue #48 §4)
+    // MARK: - The grant flow
 
     @Test("A folder that carries its own review needs nothing more", .tags(.repositoryGrant))
     func aPlainFolderGrantsDirectly() async throws {
@@ -79,7 +79,7 @@ struct WorkingTreeGrantsTests {
         #expect(grants.label(grant) == folderPath(worktree))
     }
 
-    // MARK: - Reusing a grant already held (issue #123)
+    // MARK: - Reusing a grant already held
 
     @Test("A worktree granted once opens again without asking", .tags(.linkedWorktree))
     func aGrantedWorktreeOpensAgainWithoutAsking() async throws {

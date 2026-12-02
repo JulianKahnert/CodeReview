@@ -7,7 +7,7 @@ import Testing
 @testable import ReviewUI
 
 /// A selection is `AppKitTextInteractionView`, the pane's only `copy:` responder; reclaiming
-/// first responder from it breaks Edit ▸ Copy (issue #191). Serialized: each case owns a real window.
+/// first responder from it breaks Edit ▸ Copy. Serialized: each case owns a real window.
 @Suite("Copy selection focus proof", .serialized)
 @MainActor
 struct CopySelectionFocusProofUITests {
@@ -65,7 +65,7 @@ struct CopySelectionFocusProofUITests {
         let text = try await selectAllInHunkBody(in: window, settling: 20)
 
         // Escape, pick the next file, descend into it: the selection's own view is torn down
-        // and rebuilt mid-sequence while `hasKeyboard` never flips (issue #191, critical finding).
+        // and rebuilt mid-sequence while `hasKeyboard` never flips.
         press("\u{1B}", keyCode: 53, on: window)
         press("j", keyCode: 38, on: window)
         press("l", keyCode: 37, on: window)

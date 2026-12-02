@@ -13,7 +13,7 @@ import Models
 /// external filter**, so a path git would clean through one cannot be staged here at all: the
 /// file's bytes would land where a pointer belongs and the next commit would carry the payload
 /// instead of the pointer — corruption rather than degradation. A changed symlink and a submodule
-/// are the same shape one level down, so all three refuse (issue #48). Reading is untouched: a
+/// are the same shape one level down, so all three refuse. Reading is untouched: a
 /// typechange still renders, it simply cannot be checked off hunk by hunk.
 extension LibGit2 {
     /// `@concurrent` because discovering the repository blocks on the file system; the mark itself
@@ -116,7 +116,7 @@ extension LibGit2 {
 
     /// A path whose gitattributes hand its content to a filter — `filter=lfs` and every driver
     /// like it. libgit2 has no driver to run, so staging it would write the working file's bytes
-    /// where the pointer belongs, and the next commit would put the payload in git (issue #48).
+    /// where the pointer belongs, and the next commit would put the payload in git.
     /// The refusal is both ways round on purpose: a checkbox that only moves one way would claim
     /// the path is markable when it is not.
     private static func refuseFiltered(_ paths: [String], in repository: Git2Repository) throws {

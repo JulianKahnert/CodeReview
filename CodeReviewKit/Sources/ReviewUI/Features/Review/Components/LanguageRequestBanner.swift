@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The offer under the jump bar for a file no lexer claims. A band inside the diff column, never a
 /// popover: a popover is a window of its own, and it takes the keyboard off the review the moment
-/// it opens (#130, ADR-013) — `TokenPromptFocusProofUITests` is what proved it.
+/// it opens (ADR-013) — `TokenPromptFocusProofUITests` is what proved it.
 struct LanguageRequestBanner: View {
     let content: LanguageRequestContent
     var onRequest: () -> Void = {}
@@ -28,7 +28,7 @@ struct LanguageRequestBanner: View {
             Button("Not Now", action: onDismiss)
         }
         // The review is the one focusable surface: a control here that could take first responder
-        // would compete with it for every following key (#130, #157).
+        // would compete with it for every following key.
         .focusable(false)
         .controlSize(.small)
         .font(theme.fonts.banner)

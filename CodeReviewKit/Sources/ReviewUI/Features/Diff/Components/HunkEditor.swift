@@ -177,7 +177,7 @@ extension HunkEditor {
 }
 
 // swiftlint:disable:next todo
-// TODO: the richer states this replaced drew the terminal host's inline editor row (#126) —
+// TODO: the richer states this replaced drew the terminal host's inline editor row —
 // rebuild them on `EditorCard` when that host lands.
 
 /// The editing surface on its own, which is what `AttributedEditorSeedProofUITests` types into: the

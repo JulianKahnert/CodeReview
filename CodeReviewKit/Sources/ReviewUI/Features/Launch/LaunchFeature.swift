@@ -3,7 +3,7 @@ import Foundation
 import Models
 
 /// Everything around *getting* a review on screen: the chooser, both open doors (⌘O / ⇧⌘O), the
-/// root-grant flow (issue #48 §4) and the token prompt. Resolves each of those to a grant already
+/// root-grant flow and the token prompt. Resolves each of those to a grant already
 /// held, then delegates — `AppFeature` is the only thing that installs a review.
 @Reducer
 public struct LaunchFeature {
@@ -21,8 +21,8 @@ public struct LaunchFeature {
         /// both land on the chooser with a reason rather than vanishing. Nothing lands here
         /// silently: that was the automatic resume, and there no longer is one.
         public var launchFailure: String?
-        /// The card that says a second folder is coming, up only until it is confirmed or declined
-        /// (issue #48 §4). A panel that simply appeared read as a second dialog out of nowhere, so
+        /// The card that says a second folder is coming, up only until it is confirmed or declined.
+        /// A panel that simply appeared read as a second dialog out of nowhere, so
         /// the ask is explained first and the panel follows the confirmation.
         var rootPrompt: RepositoryRootPrompt?
         /// The same ask, once it has been confirmed: the panel the shell is to run. Separate from
@@ -295,7 +295,7 @@ public struct LaunchFeature {
     /// The one folder the reviewer chose, and the one the review still needs. The panel grants a
     /// subtree, so a folder chosen *inside* a repository leaves the toplevel outside the grant, and
     /// a linked worktree leaves the repository its git data lives in. Asked once, and never again
-    /// for that repository (issue #48 §4).
+    /// for that repository.
     public struct RepositoryRootPrompt: Equatable {
         /// What the reviewer picked, so the ask can be about something they recognise — and, for a
         /// worktree, what the review opens once the second grant arrives.
@@ -402,7 +402,7 @@ public struct LaunchFeature {
         /// The GitHub owner of each working-tree row that has one.
         case workingTreeOwnersResponse([GrantID: String])
         /// The once-per-process full-store sweep, for the session that never shows a chooser at all
-        /// (issue #89) — `AppFeature.windowBecameKey` sends this alongside its own handling, so the
+        /// — `AppFeature.windowBecameKey` sends this alongside its own handling, so the
         /// once-per-process gate stays in the one reducer that owns it.
         case fullSweepRequested
         /// The review requests, or `nil` for every refusal there is.
@@ -428,7 +428,7 @@ public struct LaunchFeature {
         case recentReviewOpened(RecentReview.ID)
         case repositoryOpened(URL)
         /// A folder handed over as a Launch Services document open — `open -b … <path>`, Finder's
-        /// *Open With*, or a Dock drag (issue #131). `repositoryOpened` is where it lands.
+        /// *Open With*, or a Dock drag. `repositoryOpened` is where it lands.
         case folderOpened(URL)
         /// Whatever Launch Services hands the app — a folder, or a pull request's address from
         /// `open <url>` and the terminal alias. `pullRequestOpened` or `folderOpened` is where it lands.
@@ -440,9 +440,9 @@ public struct LaunchFeature {
         /// ⌘O, from the menu or from the chooser's button. Asks the shell for the panel; nothing is
         /// opened until it comes back with a folder.
         case openRepositoryTapped
-        /// The card was confirmed, so the panel it announced may run (issue #48 §4).
+        /// The card was confirmed, so the panel it announced may run.
         case repositoryRootConfirmed
-        /// The second panel came back with a folder (issue #48 §4). Its own action rather than
+        /// The second panel came back with a folder. Its own action rather than
         /// `repositoryOpened` again, because this one is never asked about a second time: a
         /// folder that still is not enough fails the load with the reason, where another
         /// ask would be a loop.
@@ -541,7 +541,7 @@ public struct LaunchFeature {
             case .chooserAppeared:
                 // Probed directly rather than derived from the search below: nothing about a
                 // search's own success or failure can tell "no token" apart from every other
-                // reason it comes back with nothing (#146's `reviewRequests()` no longer distinguishes
+                // reason it comes back with nothing (`reviewRequests()` no longer distinguishes
                 // them), but the store itself can be asked right now.
                 let hasToken = (try? gitHubTokenStore.read()).flatMap(\.self)?.isEmpty == false
                 state.showsTokenTip = !hasToken
@@ -554,7 +554,7 @@ public struct LaunchFeature {
                     // Its own action, sent ahead of the network calls below rather than after them
                     // — a second `chooserAppeared` racing this one only ever cancels its own
                     // `CancelID.chooser`, so the once-per-process sweep this starts must not sit
-                    // behind `reviewRequests` to survive that (issue #118 re-check).
+                    // behind `reviewRequests` to survive that.
                     await send(.fullSweepRequested)
                     // Beside the searches rather than ahead of them: a slow volume must not hold
                     // *Your Turn* and *Waiting* back.
@@ -697,7 +697,7 @@ public struct LaunchFeature {
                 // with the flag already `false`.
                 state.isCreatingExampleRepository = false
                 // Asked before anything opens, because a review on a grant that does not reach the
-                // toplevel would be denied every path in its own diff (issue #48 §4).
+                // toplevel would be denied every path in its own diff.
                 return .run { [workingTreeGrants] send in
                     await send(.repositoryGrantResponse(await workingTreeGrants.grant(url, nil), chosen: url))
                 }
@@ -710,8 +710,7 @@ public struct LaunchFeature {
 
             case let .folderOpened(url):
                 // `open -b <bundle id> <path>` names the app outright, so Launch Services does not
-                // filter by `CFBundleDocumentTypes` — a file arrives here exactly as a folder does
-                // (issue #89).
+                // filter by `CFBundleDocumentTypes` — a file arrives here exactly as a folder does.
                 guard url.hasDirectoryPath else { return .none }
                 return .send(.repositoryOpened(url))
 

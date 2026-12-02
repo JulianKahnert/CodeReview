@@ -420,7 +420,7 @@ struct ReviewFeatureTests {
         #expect(asked.value == [.all])
     }
 
-    // MARK: - The toolbar's spinner, over a re-read the reviewer asked for (issue #116)
+    // MARK: - The toolbar's spinner, over a re-read the reviewer asked for
 
     @Test("⌘R raises the spinner and a successful answer clears it", .tags(.reviewDecisionInToolbar))
     func refreshRequestedRaisesTheSpinner() async {

@@ -14,7 +14,7 @@ extension ReviewFeature {
         case returnKeyPressed
         case editStarted
         case todoStarted
-        /// The comment layer over the selected file's diff (issue #58). Pull requests only: a working
+        /// The comment layer over the selected file's diff. Pull requests only: a working
         /// tree has nowhere to keep a comment.
         case commentsToggled
         /// Keeps what is being typed: the insert buffer written into the file, the composer's draft
@@ -151,7 +151,7 @@ extension ReviewFeature.KeyDispatch {
         }
     }
 
-    /// What the comment layer answers to (issue #58): the motions that step its cursor and close it,
+    /// What the comment layer answers to: the motions that step its cursor and close it,
     /// the `i` that answers the remark under it, and `c` itself. Everything else is silent while it
     /// is up — including the half page, which is the point: the row the popover hangs on lives in a
     /// `LazyVStack`, and a recycled lazy row takes the popover's anchor with it.

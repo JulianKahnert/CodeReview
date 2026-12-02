@@ -8,7 +8,7 @@ import Testing
 @testable import ReviewUI
 
 /// The preferences pane's entries, and what makes each a *setting* rather than a flag in one
-/// window: `LaunchFeature` and `ReviewFeature` read the same `UserDefaults` keys (issues #101, #107).
+/// window: `LaunchFeature` and `ReviewFeature` read the same `UserDefaults` keys.
 ///
 /// `.dependencies` quarantines that store from every other suite, the way `LaunchFeatureTests`
 /// quarantines the chooser's rows.

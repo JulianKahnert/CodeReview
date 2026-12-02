@@ -286,7 +286,7 @@ struct WorkingTreeFixture: Sendable, CustomTestStringConvertible {
             return repository.root
         },
 
-        // MARK: - Index-only residue (issue #86)
+        // MARK: - Index-only residue
 
         .init("a whole file staged then reverted, beside an ordinary edit") { repository in
             try repository.commit(["kept.txt": "one\n", "reverted.txt": (1...5).map { "line \($0)" }.joined(separator: "\n") + "\n"])

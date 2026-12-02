@@ -239,7 +239,7 @@ struct ReviewRequestsTests {
         #expect(asked.value == false)
     }
 
-    // MARK: - The facts behind one offer (issue #101)
+    // MARK: - The facts behind one offer
 
     @Test("What the offer card says comes from the host, read once", .tags(.clipboardSuggestion))
     func theOfferReadsOnePullRequest() async throws {

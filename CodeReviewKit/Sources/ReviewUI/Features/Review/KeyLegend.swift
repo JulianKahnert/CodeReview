@@ -9,7 +9,7 @@ enum HintContext: Sendable, Hashable, CaseIterable {
     case diffLines
     /// A session swallows every review key but one, so the bar shrinks to that one (ADR-010).
     case diffInsert
-    /// The comment layer over a file's diff: its own keys, so its own row (issue #58).
+    /// The comment layer over a file's diff: its own keys, so its own row.
     case comments
     /// The composer inside it, which swallows everything but the two keys that leave it.
     case commentDraft
@@ -51,7 +51,7 @@ struct KeyLegend: Sendable {
         case changedFiles = "Changed Files"
         case diff = "Diff"
         case lines = "Line staging"
-        /// The comment surface a pull request has and a working tree does not (issue #58). Its own
+        /// The comment surface a pull request has and a working tree does not. Its own
         /// heading rather than a row under *Pull request*, because it is a layer with keys of its own.
         case comments = "Comments"
         case editing = "Editing"
@@ -453,7 +453,7 @@ extension KeyLegend {
             // The front door to a pull request. Only an item that carries a key
             // equivalent belongs here — the legend documents keys, and one without has none.
             MenuItem(caps: ["⇧⌘O"], description: "Open Pull Request…"),
-            // Asks the surface in front of the reviewer for its state again (issue #56).
+            // Asks the surface in front of the reviewer for its state again.
             MenuItem(caps: ["⌘R"], description: "Refresh"),
             MenuItem(caps: ["⌘Z"], description: "Undo the last edit"),
             MenuItem(caps: ["⇧⌘Z"], description: "Redo what you undid while typing"),

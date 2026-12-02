@@ -938,7 +938,7 @@ extension GitHubAPI {
 
     /// The verdict, and the comment it carries as the review's body. An empty comment is left out
     /// of the mutation entirely, so a wordless *Approve* is sent exactly as it was before there was
-    /// a box to type one in (issue #122).
+    /// a box to type one in.
     func submit(review: String, event: String, body: String) async throws {
         var declarations = ["$review: ID!", "$event: PullRequestReviewEvent!"]
         var fields = ["pullRequestReviewId: $review", "event: $event"]

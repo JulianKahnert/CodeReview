@@ -25,7 +25,7 @@ struct LaunchOverlays: View {
             TokenPromptView(store: tokenPromptStore, isStillUp: { store.tokenPrompt != nil })
         } else if let prompt = store.rootPrompt {
             // A repository was chosen that the review cannot open on alone, and a second panel
-            // is about to ask for the folder it is missing (issue #48 §4). Ahead of the terminal
+            // is about to ask for the folder it is missing. Ahead of the terminal
             // card for the chain's own reason: ⌘O's card must not cover a dialog the reviewer
             // asked for afterwards, and cancelling that one uncovers this again.
             RepositoryRootPromptView(

@@ -236,7 +236,7 @@ struct RecentReviewsView: View {
         List(selection: selection) {
             if showsYourTurnGroup {
                 // One label row across every state, and it has to stay one: written per branch it
-                // is a *new* row when the rows land, and the list re-anchors below it (issue #108).
+                // is a *new* row when the rows land, and the list re-anchors below it.
                 label("Your Turn", isFirst: true)
                 if showsTokenTip {
                     // Not in a `ForEach`, so it needs none of the `ZStack` the rows below carry.
@@ -581,7 +581,7 @@ extension DatedReviewRequest {
     static let demo: [ChooserGroupRow] = [
         demo("JulianKahnert", "CodeReview", 51, "Open pull requests in the chooser", by: "mia", days: 0),
         // A draft among them, because the search answers both and only these two colours can
-        // appear for a review request (issue #80).
+        // appear for a review request.
         demo(
             "JulianKahnert",
             "CodeReview",

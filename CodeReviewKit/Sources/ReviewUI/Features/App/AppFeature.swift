@@ -81,9 +81,9 @@ public struct AppFeature {
         /// This window came in front of the reviewer — the app activated with it key, another
         /// window handed key status over, or it just appeared. Per window and never process-wide:
         /// a global activation listener kept firing in closed windows' scenes, which silently
-        /// claimed the clipboard look for a card nowhere (issue #101).
+        /// claimed the clipboard look for a card nowhere.
         case windowBecameKey
-        /// ⌘R, from the keyboard or the menu (issue #56). It means "ask again, now" for whichever
+        /// ⌘R, from the keyboard or the menu. It means "ask again, now" for whichever
         /// surface is in front — which is the half of activation it shares, and all of it.
         case refreshRequested
         /// This window went away, so whatever it was reviewing is no longer on screen. Without it
@@ -117,7 +117,7 @@ public struct AppFeature {
                 // half-typed comment is an offer nobody asked for. The next activation asks again.
                 guard state.review?.hasHandedOverKeyboard != true else {
                     // The once-per-process full sweep still has to reach the session that opened
-                    // straight into a review and never shows a chooser at all (issue #89).
+                    // straight into a review and never shows a chooser at all.
                     return .merge(reread(state), .send(.launch(.fullSweepRequested)))
                 }
                 return .merge(
@@ -128,12 +128,12 @@ public struct AppFeature {
 
             case .refreshRequested:
                 // ⌘R deliberately never looks at the clipboard: it means *ask this surface
-                // again*, not *offer me something else* (issue #56).
+                // again*, not *offer me something else*.
                 guard state.review != nil else { return .send(.launch(.chooserAppeared)) }
                 return .send(.review(.refreshRequested))
 
             case .windowClosed:
-                // A closed window's scene can linger (issue #101), and a lingering one must not
+                // A closed window's scene can linger, and a lingering one must not
                 // answer for a review it no longer shows.
                 let stopListening: Effect<Action> = .cancel(id: CancelID.bridge)
                 guard let review = state.review?.review else { return stopListening }
@@ -147,7 +147,7 @@ public struct AppFeature {
                 switch request.call {
                 case .open:
                     // Only a window on the chooser takes a pull request; one that holds a review is not
-                    // taken over, exactly as an external open leaves it alone (issue #131).
+                    // taken over, exactly as an external open leaves it alone.
                     guard state.review == nil, case let .pullRequest(locator) = request.review else {
                         return .run { _ in request.answer(.refused("That window already shows a review.")) }
                     }

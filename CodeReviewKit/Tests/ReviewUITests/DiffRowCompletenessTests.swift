@@ -169,7 +169,7 @@ struct DiffRowCompletenessTests {
         #expect(onSelection.rowIDs.count == 3 + Self.hunks.reduce(0) { $0 + $1.lines.count })
     }
 
-    // MARK: - A residue pseudo-hunk (issue #86)
+    // MARK: - A residue pseudo-hunk
 
     @Test("A residue hunk's banner and removal row reach the pane with ids no other hunk repeats", .tags(.residueRows))
     func residueRowsReachThePaneWithUniqueIDs() {

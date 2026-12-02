@@ -1,7 +1,7 @@
 import Models
 import SwiftUI
 
-/// The card that announces the second folder panel over the dimmed app (issue #48 §4). The panel
+/// The card that announces the second folder panel over the dimmed app. The panel
 /// used to arrive on its own, which read as a second dialog out of nowhere — so the reason comes
 /// first, and the panel only after it is agreed to.
 ///

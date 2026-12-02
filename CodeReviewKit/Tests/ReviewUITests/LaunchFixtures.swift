@@ -93,7 +93,7 @@ func emptyTheChooser(with rows: [RecentReview] = []) {
 }
 
 /// What the process-wide count holds while `repositories` are the reviews on screen — the
-/// assertion every case that installs a review has to make (issue #101).
+/// assertion every case that installs a review has to make.
 func onScreen(_ repositories: URL...) -> ReviewsOnScreen {
     var reviews = ReviewsOnScreen()
     for repository in repositories {

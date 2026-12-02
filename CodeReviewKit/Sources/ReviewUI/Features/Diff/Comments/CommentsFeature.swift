@@ -2,7 +2,7 @@ import ComposableArchitecture
 import Foundation
 import Models
 
-/// The comment layer over one file's diff (issue #58): the threads already on it, which one the
+/// The comment layer over one file's diff: the threads already on it, which one the
 /// cursor is on, and the draft being written. `.ifLet` under `DiffFeature`, beside `lineMode` and for
 /// `lineMode`'s reason — the popover is anchored at a diff row and its markers are resolved inside
 /// `hunkContents`, and TCA siblings cannot read each other.

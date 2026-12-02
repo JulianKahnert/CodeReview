@@ -7,7 +7,7 @@ import Testing
 
 @testable import ReviewUI
 
-/// The crash pinned in a real window (issue #157): a line's own card and the pane's fallback card
+/// The crash pinned in a real window: a line's own card and the pane's fallback card
 /// both mounted, and the two composers claimed the keyboard back from each other until AppKit's
 /// "Update Constraints in Window" guard threw an uncatchable `NSException`. Neither a `TestStore`
 /// (no window) nor a snapshot (`cacheDisplay` on a detached hosting view) reaches AppKit's display

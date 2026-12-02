@@ -92,7 +92,7 @@ struct HunkHeaderRow: View {
 }
 
 /// "viewed · selected · focused" is the combination no screen case shows — the checkbox has to
-/// stay legible over the selection tint; "no heading" proves the banner is never blank (#169).
+/// stay legible over the selection tint; "no heading" proves the banner is never blank.
 struct HunkHeaderStates: View {
     @Environment(\.theme) private var theme
 

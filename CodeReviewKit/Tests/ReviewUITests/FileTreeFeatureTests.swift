@@ -107,7 +107,7 @@ struct FileTreeFeatureTests {
         #expect(store.state.fileTree.viewedFileCount == 0)
     }
 
-    // MARK: - The filter (issue #109)
+    // MARK: - The filter
 
     @Test("f drops the viewed files and a second f brings them back", .tags(.fileFilter))
     func theFilterDropsWhatIsViewed() async {
@@ -278,7 +278,7 @@ struct FileTreeFeatureTests {
         #expect(store.state.fileTree.fileContents.compactMap(\.listedFileID) == ["a.txt"])
     }
 
-    // MARK: - The search (issue #183)
+    // MARK: - The search
 
     @Test("The query narrows the list to files whose name contains it, case-insensitively", .tags(.fileSearch))
     func theSearchNarrowsByNameCaseInsensitively() async {

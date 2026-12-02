@@ -7,7 +7,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>CodeReview</string>
 	<!-- LSHandlerRank None is what keeps Finder's default app for folders untouched, while an
-	     explicit open, "Open With" and a Dock drag still reach application(_:open:) (issue #89). -->
+	     explicit open, "Open With" and a Dock drag still reach application(_:open:). -->
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

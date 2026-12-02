@@ -669,7 +669,7 @@ struct DiffContentTests {
         #expect(rewritten.emphasis.isEmpty)
     }
 
-    // MARK: - The comment markers (issue #58)
+    // MARK: - The comment markers
 
     @Test("Every rendered commented line carries a marker, and a draft says so in its own", .tags(.reviewComments))
     func markersLandOnTheRenderedLines() throws {

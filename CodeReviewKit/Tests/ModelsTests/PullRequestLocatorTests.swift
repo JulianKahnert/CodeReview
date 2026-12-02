@@ -59,7 +59,7 @@ struct PullRequestLocatorTests {
         #expect(PullRequestLocator(url: url(candidate)) == nil)
     }
 
-    // MARK: - The file GitHub's Files-changed tab anchors (issue #78)
+    // MARK: - The file GitHub's Files-changed tab anchors
 
     @Test("The anchor is the SHA-256 of the repository-relative path, GitHub's own scheme")
     func anchorsAtTheFilesHash() throws {
